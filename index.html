@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>米奇妙妙屋 - 横版闯关游戏</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="gameContainer">
+        <canvas id="gameCanvas"></canvas>
+        
+        <div id="hud" class="hidden">
+            <div class="hud-top">
+                <div class="hud-left">
+                    <div id="playerIcon" class="player-icon"></div>
+                    <div class="health-bar">
+                        <div id="healthFill" class="health-fill"></div>
+                    </div>
+                    <div id="coinCount" class="coin-count">
+                        <span class="coin-icon">●</span>
+                        <span id="coinNum">0</span>
+                    </div>
+                </div>
+                <div class="hud-right">
+                    <div id="levelText" class="level-text">第1关</div>
+                    <button id="pauseBtn" class="pause-btn">⏸</button>
+                </div>
+            </div>
+            <div class="hud-bottom">
+                <div class="skill-slot">
+                    <div id="skillCooldown" class="skill-cooldown"></div>
+                    <span class="skill-key">J</span>
+                </div>
+                <div class="skill-slot special">
+                    <div id="specialCooldown" class="skill-cooldown"></div>
+                    <span class="skill-key">K</span>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobileControls" class="hidden">
+            <div id="joystick" class="joystick">
+                <div id="joystickKnob" class="joystick-knob"></div>
+            </div>
+            <div class="action-buttons">
+                <button id="jumpBtn" class="action-btn jump-btn">跳</button>
+                <button id="skillBtn" class="action-btn skill-btn">技</button>
+                <button id="specialBtn" class="action-btn special-btn">特</button>
+            </div>
+        </div>
+
+        <div id="pauseMenu" class="overlay hidden">
+            <div class="menu-box">
+                <h2>游戏暂停</h2>
+                <button class="menu-btn" onclick="Game.resumeGame()">继续游戏</button>
+                <button class="menu-btn" onclick="Game.restartLevel()">重新开始</button>
+                <button class="menu-btn" onclick="Game.backToMenu()">返回主菜单</button>
+            </div>
+        </div>
+
+        <div id="gameOverMenu" class="overlay hidden">
+            <div class="menu-box">
+                <h2>游戏结束</h2>
+                <p id="gameOverText">不要气馁，再试一次吧！</p>
+                <button class="menu-btn" onclick="Game.restartLevel()">重新开始</button>
+                <button class="menu-btn" onclick="Game.backToMenu()">返回主菜单</button>
+            </div>
+        </div>
+
+        <div id="levelCompleteMenu" class="overlay hidden">
+            <div class="menu-box">
+                <h2 id="levelCompleteTitle">关卡完成！</h2>
+                <p id="levelCompleteStats"></p>
+                <button class="menu-btn" id="nextLevelBtn" onclick="Game.nextLevel()">下一关</button>
+                <button class="menu-btn" onclick="Game.restartLevel()">重玩本关</button>
+                <button class="menu-btn" onclick="Game.backToMenu()">返回主菜单</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>

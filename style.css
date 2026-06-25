@@ -1,0 +1,339 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #1a1a2e;
+    font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+}
+
+#gameContainer {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(180deg, #87CEEB 0%, #98D8C8 100%);
+}
+
+#gameCanvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    image-rendering: pixelated;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: crisp-edges;
+    background: #87CEEB;
+    touch-action: none;
+}
+
+.hidden {
+    display: none !important;
+}
+
+#hud {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.hud-top {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.hud-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.player-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #FFD700, #FFA500);
+    border: 3px solid #fff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+.health-bar {
+    width: 120px;
+    height: 20px;
+    background: rgba(0,0,0,0.5);
+    border-radius: 10px;
+    border: 2px solid #fff;
+    overflow: hidden;
+}
+
+.health-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #FF6B6B, #EE5A5A);
+    width: 100%;
+    transition: width 0.3s ease;
+}
+
+.coin-count {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(0,0,0,0.5);
+    padding: 4px 12px;
+    border-radius: 15px;
+    border: 2px solid #fff;
+    color: #FFD700;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.coin-icon {
+    color: #FFD700;
+    text-shadow: 0 0 5px rgba(255,215,0,0.8);
+}
+
+.hud-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.level-text {
+    background: rgba(0,0,0,0.5);
+    padding: 4px 12px;
+    border-radius: 15px;
+    border: 2px solid #fff;
+    color: #fff;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.pause-btn {
+    pointer-events: auto;
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    border: 2px solid #fff;
+    background: rgba(0,0,0,0.5);
+    color: #fff;
+    font-size: 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pause-btn:hover {
+    background: rgba(0,0,0,0.7);
+}
+
+.hud-bottom {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    display: flex;
+    gap: 15px;
+}
+
+.skill-slot {
+    position: relative;
+    width: 50px;
+    height: 50px;
+    border-radius: 10px;
+    border: 3px solid #fff;
+    background: rgba(0,0,0,0.5);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.skill-slot.special {
+    border-color: #FFD700;
+    background: rgba(255,215,0,0.2);
+}
+
+.skill-cooldown {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(0,0,0,0.7);
+    transition: height 0.1s linear;
+    height: 0%;
+}
+
+.skill-key {
+    position: relative;
+    z-index: 1;
+    color: #fff;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+#mobileControls {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    z-index: 20;
+}
+
+.joystick {
+    position: absolute;
+    left: 30px;
+    bottom: 60px;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+    border: 3px solid rgba(255,255,255,0.4);
+    pointer-events: auto;
+    touch-action: none;
+}
+
+.joystick-knob {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.5);
+    border: 2px solid rgba(255,255,255,0.6);
+}
+
+.action-buttons {
+    position: absolute;
+    right: 20px;
+    bottom: 60px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    pointer-events: auto;
+}
+
+.action-btn {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: 3px solid rgba(255,255,255,0.6);
+    color: #fff;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    touch-action: none;
+}
+
+.jump-btn {
+    background: rgba(76, 175, 80, 0.5);
+}
+
+.skill-btn {
+    background: rgba(33, 150, 243, 0.5);
+}
+
+.special-btn {
+    background: rgba(255, 193, 7, 0.5);
+}
+
+.action-btn:active {
+    transform: scale(0.95);
+    opacity: 0.8;
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    pointer-events: auto;
+}
+
+.menu-box {
+    background: linear-gradient(135deg, #2c3e50, #3498db);
+    padding: 30px 40px;
+    border-radius: 20px;
+    border: 4px solid #fff;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+    text-align: center;
+    min-width: 280px;
+    max-width: 90vw;
+}
+
+.menu-box h2 {
+    color: #fff;
+    font-size: 28px;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.menu-box p {
+    color: #fff;
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+.menu-btn {
+    display: block;
+    width: 100%;
+    padding: 12px 24px;
+    margin: 10px 0;
+    font-size: 16px;
+    font-weight: bold;
+    color: #fff;
+    background: linear-gradient(135deg, #e74c3c, #c0392b);
+    border: 3px solid #fff;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.1s ease;
+}
+
+.menu-btn:hover {
+    transform: translateY(-2px);
+}
+
+.menu-btn:active {
+    transform: translateY(0);
+}
+
+@media (max-width: 768px) {
+    .menu-box {
+        padding: 20px 25px;
+    }
+    
+    .menu-box h2 {
+        font-size: 22px;
+    }
+    
+    .menu-btn {
+        padding: 10px 20px;
+        font-size: 14px;
+    }
+}
